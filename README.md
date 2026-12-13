@@ -1,143 +1,149 @@
-# 🔐 Arduino-Based Keypad Smart Lock System
+<div align="center">
+
+# 🔐 KEYPAD SMART LOCK SYSTEM
+
+### Intelligent Password-Based Door Security Using Arduino UNO
+
+**A Smart Embedded Security System with Automated Access Control**
+
+<br>
+
+<img src="https://img.shields.io/badge/ARDUINO-UNO-00979D?style=for-the-badge&logo=arduino&logoColor=white" />
+<img src="https://img.shields.io/badge/PROGRAMMING-C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
+<img src="https://img.shields.io/badge/SIMULATION-WOKWI-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/DOMAIN-EMBEDDED%20SYSTEMS-8A2BE2?style=for-the-badge" />
+
+<br><br>
+
+**🔒 SECURE ACCESS &nbsp; | &nbsp; ⚡ REAL-TIME CONTROL &nbsp; | &nbsp; 🔔 SMART ALERTS**
+
+</div>
+
+---
+
+## 📌 PROJECT OVERVIEW
+
+The **Keypad Smart Lock System** is an Arduino-based electronic door security system that provides password-protected access using a 4×4 matrix keypad.
+
+The system integrates an Arduino UNO, a 16×2 I2C LCD display, a servo motor, and a buzzer to create an automated locking mechanism.
+
+Users can enter a predefined six-digit PIN through the keypad. The system validates the entered password and responds accordingly.
+
+- ✅ Correct PIN → Door unlocks.
+- ❌ Incorrect PIN → Access denied with buzzer alert.
+- ⏱️ After 10 seconds → Door automatically locks again.
+
+This project demonstrates the practical implementation of embedded systems, hardware interfacing, password authentication, and automation.
+
+---
+
+## 🎬 LIVE PROJECT DEMONSTRATION
+
+Experience the working mechanism of the smart lock through the following simulations.
+
+### 🔒 01. SYSTEM INITIALIZATION
+
+The system initializes and displays a password-entry prompt on the LCD.
 
 <p align="center">
-  <b>A Simple, Secure and Automated Door Locking System Using Arduino UNO</b>
+  <img src="assets/system-start.gif" width="80%" alt="System Initialization">
 </p>
+
+### 🔢 02. PASSWORD ENTRY
+
+The user enters a six-digit PIN using the 4×4 matrix keypad. The entered characters are masked with asterisks (`*`).
 
 <p align="center">
-  An embedded systems project that provides password-based access control using a 4×4 keypad, LCD display, servo motor and buzzer.
+  <img src="assets/password-entry.gif" width="80%" alt="Password Entry">
 </p>
+
+### ✅ 03. ACCESS GRANTED
+
+When the correct PIN is entered, the LCD displays an access-granted message and the servo motor rotates to unlock the door.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Arduino%20UNO-00979D?style=for-the-badge&logo=arduino&logoColor=white">
-  <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white">
-  <img src="https://img.shields.io/badge/Simulation-Wokwi-orange?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Project-IoT%20%26%20Embedded%20Systems-blueviolet?style=for-the-badge">
+  <img src="assets/access-granted.gif" width="80%" alt="Access Granted">
+</p>
+
+### ❌ 04. ACCESS DENIED
+
+When an incorrect PIN is entered, the system displays an error message and activates the buzzer.
+
+<p align="center">
+  <img src="assets/access-denied.gif" width="80%" alt="Access Denied">
+</p>
+
+### ⏱️ 05. AUTOMATIC RELOCKING
+
+After 10 seconds, the servo motor returns to its original position, automatically locking the door.
+
+<p align="center">
+  <img src="assets/auto-lock.gif" width="80%" alt="Automatic Relocking">
 </p>
 
 ---
 
-## 📌 Table of Contents
-
-- [📖 About the Project](#-about-the-project)
-- [🎯 Objectives](#-objectives)
-- [✨ Features](#-features)
-- [🛠️ Technologies and Components](#️-technologies-and-components)
-- [🔌 Circuit Connections](#-circuit-connections)
-- [⚙️ Working Principle](#️-working-principle)
-- [🔄 System State Diagram](#-system-state-diagram)
-- [💻 Software Implementation](#-software-implementation)
-- [🚀 Getting Started](#-getting-started)
-- [🧪 Simulation](#-simulation)
-- [📂 Project Structure](#-project-structure)
-- [🔮 Future Enhancements](#-future-enhancements)
-- [📚 Learning Outcomes](#-learning-outcomes)
-- [👩‍💻 Author](#-author)
-
----
-
-## 📖 About the Project
-
-The **Keypad Smart Lock System** is an Arduino-based electronic door locking system designed to provide controlled access through password authentication.
-
-Traditional mechanical locks rely on physical keys, which can be lost, duplicated or misplaced. This project demonstrates an alternative approach by using a password-based electronic locking mechanism.
-
-The system uses an **Arduino UNO** as its central controller. A user enters a six-digit PIN through a 4×4 matrix keypad. The entered PIN is displayed on a 16×2 LCD as masked characters to maintain basic privacy.
-
-If the entered PIN matches the predefined password:
-
-- The LCD displays an access-granted message.
-- The servo motor rotates to the unlocking position.
-- The door remains unlocked for 10 seconds.
-- The servo automatically returns to the locking position.
-
-If the entered PIN is incorrect:
-
-- The LCD displays an error message.
-- The buzzer produces an alert.
-- The system returns to the locked state.
-
-The project demonstrates the practical application of embedded systems, hardware interfacing, password authentication and automation.
-
----
-
-## 🎯 Objectives
-
-The primary objectives of this project are:
-
-- To develop a password-based electronic door locking mechanism.
-- To implement keypad interfacing with Arduino UNO.
-- To display real-time system messages using an LCD.
-- To control a servo motor based on authentication results.
-- To generate audio alerts for incorrect password attempts.
-- To implement automatic door relocking using timer-based logic.
-- To understand state-based programming in embedded systems.
-
----
-
-## ✨ Features
+## ✨ KEY FEATURES
 
 | Feature | Description |
-|---|---|
-| 🔢 PIN Authentication | Accepts a six-character password through a 4×4 keypad. |
-| 🔒 Password Protection | Compares the entered PIN with the predefined password. |
-| 👁️ Password Masking | Displays `*` symbols instead of the actual PIN. |
-| 📟 LCD Interface | Displays instructions, access status and error messages. |
-| 🔓 Automatic Unlocking | Rotates the servo motor when the correct PIN is entered. |
-| ⏱️ Auto Relocking | Automatically locks the system after 10 seconds. |
-| 🔔 Audio Alert | Activates the buzzer when an incorrect PIN is entered. |
-| 🔄 State Management | Uses three states to manage the system operation. |
+|:---|:---|
+| 🔢 PIN Authentication | Six-digit password verification |
+| 🔐 Password Masking | Displays asterisks instead of actual PIN |
+| 📟 LCD Interface | Real-time status and user instructions |
+| 🔓 Servo Control | Automatic locking and unlocking |
+| 🔔 Security Alert | Buzzer notification for incorrect PIN |
+| ⏱️ Auto Relocking | Automatically locks after 10 seconds |
+| 🔄 State Management | Three-state system architecture |
+| ⚡ Real-Time Operation | Timer-based control using `millis()` |
 
 ---
 
-## 🛠️ Technologies and Components
+## 🛠️ TECHNOLOGIES & COMPONENTS
 
-### Hardware Components
+### Hardware Requirements
 
-| S.No | Component | Quantity | Purpose |
-|---|---|---|---|
+| S.No | Component | Quantity | Function |
+|:---:|:---|:---:|:---|
 | 1 | Arduino UNO | 1 | Main controller |
 | 2 | 4×4 Matrix Keypad | 1 | Password input |
-| 3 | 16×2 I2C LCD Display | 1 | User interface |
-| 4 | Servo Motor | 1 | Locking and unlocking |
+| 3 | 16×2 I2C LCD | 1 | Information display |
+| 4 | Servo Motor | 1 | Door locking mechanism |
 | 5 | Buzzer | 1 | Audio alert |
-| 6 | Jumper Wires | As required | Circuit connections |
+| 6 | Jumper Wires | As required | Hardware connections |
 
-### Software and Libraries
+### Software Requirements
 
-| Technology | Application |
-|---|---|
-| Arduino IDE | Writing and uploading the program |
-| Embedded C++ | Programming the Arduino |
+| Software / Library | Purpose |
+|:---|:---|
+| Arduino IDE | Code development |
+| Embedded C++ | Programming language |
 | Wokwi | Circuit simulation |
-| Keypad Library | Reading keypad inputs |
-| LiquidCrystal_I2C | Controlling the LCD display |
-| Servo Library | Controlling the servo motor |
+| Keypad Library | Keypad interfacing |
+| LiquidCrystal_I2C | LCD interfacing |
+| Servo Library | Servo motor control |
 | Wire Library | I2C communication |
 
 ---
 
-## 🔌 Circuit Connections
-
-The following table describes the pin connections used in the project.
+## 🔌 CIRCUIT CONNECTIONS
 
 ### 1. Keypad Connections
 
-| Keypad Pin | Arduino UNO Pin |
-|---|---|
-| R1 | Digital 9 |
-| R2 | Digital 8 |
-| R3 | Digital 7 |
-| R4 | Digital 6 |
-| C1 | Digital 5 |
-| C2 | Digital 4 |
-| C3 | Digital 3 |
-| C4 | Digital 2 |
+| Keypad Pin | Arduino UNO |
+|:---|:---|
+| R1 | D9 |
+| R2 | D8 |
+| R3 | D7 |
+| R4 | D6 |
+| C1 | D5 |
+| C2 | D4 |
+| C3 | D3 |
+| C4 | D2 |
 
-### 2. LCD Connections (I2C)
+### 2. LCD Connections
 
-| LCD Pin | Arduino UNO Pin |
-|---|---|
+| LCD Pin | Arduino UNO |
+|:---|:---|
 | VCC | 5V |
 | GND | GND |
 | SDA | A4 |
@@ -147,85 +153,142 @@ The following table describes the pin connections used in the project.
 
 ### 3. Servo Motor Connections
 
-| Servo Pin | Arduino UNO Pin |
-|---|---|
-| Signal (PWM) | Digital 10 |
+| Servo Pin | Arduino UNO |
+|:---|:---|
+| Signal | D10 |
 | VCC | 5V |
 | GND | GND |
 
 ### 4. Buzzer Connections
 
-| Buzzer Pin | Arduino UNO Pin |
-|---|---|
-| Positive (+) | Digital 12 |
-| Negative (-) | GND |
+| Buzzer Pin | Arduino UNO |
+|:---|:---|
+| Positive | D12 |
+| Negative | GND |
+
+### Circuit Visualization
+
+<p align="center">
+  <img src="assets/circuit.png" width="90%" alt="Keypad Smart Lock Circuit">
+  <br>
+  <i>Arduino-based keypad smart lock circuit configuration</i>
+</p>
 
 ---
 
-## ⚙️ Working Principle
+## ⚙️ SYSTEM WORKFLOW
 
-The system operates through three major states:
+The complete system operates through three primary states.
 
-### 1. LOCKED State 🔒
+```text
+              ┌─────────────────┐
+              │   SYSTEM START  │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │  SYSTEM LOCKED  │
+              │   ENTER PIN     │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │  KEYPAD INPUT   │
+              │  SIX DIGITS     │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ VERIFY PASSWORD│
+              └────────┬────────┘
+                       │
+                 ┌─────┴─────┐
+                 │           │
+              CORRECT      WRONG
+                 │           │
+                 ▼           ▼
+          ┌────────────┐ ┌────────────┐
+          │   ACCESS   │ │   ACCESS   │
+          │  GRANTED   │ │   DENIED   │
+          └─────┬──────┘ └─────┬──────┘
+                │              │
+                ▼              ▼
+          ┌────────────┐ ┌────────────┐
+          │ SERVO 90°  │ │   BUZZER   │
+          │  UNLOCK    │ │   ALERT    │
+          └─────┬──────┘ └────────────┘
+                │
+                ▼
+          ┌────────────┐
+          │ WAIT 10 SEC│
+          └─────┬──────┘
+                │
+                ▼
+          ┌────────────┐
+          │ SERVO 0°   │
+          │ AUTO LOCK  │
+          └─────┬──────┘
+                │
+                ▼
+           SYSTEM LOCKED
+```
 
-- The system starts in the locked condition.
-- The servo motor is positioned at 0 degrees.
-- The LCD prompts the user to enter the PIN.
-- When a key is pressed, the system starts collecting the password.
+### System States
 
-### 2. ENTERING State 🔢
+| State | Description |
+|:---|:---|
+| `LOCKED` | System waits for password input |
+| `ENTERING` | Collects and validates the entered PIN |
+| `UNLOCKED` | Grants access for 10 seconds |
 
-- The system receives keypad inputs.
-- Each entered character is represented by an asterisk (`*`) on the LCD.
+---
+
+## 🧠 WORKING PRINCIPLE
+
+### 🔒 Step 1: System Initialization
+
+- Arduino initializes all connected components.
+- LCD displays the password-entry prompt.
+- Servo motor moves to the locked position.
+
+### 🔢 Step 2: Password Input
+
+- User enters the PIN using the matrix keypad.
+- Each character is displayed as `*`.
 - The system collects six characters.
-- Once six characters are entered, the password is compared with the predefined PIN.
 
-**If the password is correct:**
-- The system transitions to the UNLOCKED state.
+### 🔍 Step 3: Password Verification
 
-**If the password is incorrect:**
-- The LCD displays "Wrong PIN".
-- The buzzer generates an alert.
-- The system clears the entered PIN and returns to the LOCKED state.
+The entered PIN is compared with the predefined password.
 
-**Additional functionality:**
+**If the PIN is correct:**
 
-Pressing the `*` key during PIN entry clears the current input and returns the system to the locked state.
+- LCD displays `Access Granted`.
+- Servo rotates to 90 degrees.
+- Door unlocks.
 
-### 3. UNLOCKED State 🔓
+**If the PIN is incorrect:**
 
-- The LCD displays "Access Granted".
-- The servo motor rotates to 90 degrees.
-- The system records the unlocking time using `millis()`.
-- The door remains unlocked for 10 seconds.
-- After 10 seconds, the servo returns to 0 degrees.
-- The system clears the previous PIN and returns to the LOCKED state.
+- LCD displays `Wrong PIN`.
+- Buzzer generates an alert.
+- System returns to the locked state.
 
----
+### ⏱️ Step 4: Automatic Relocking
 
-## 🔄 System State Diagram
-
-The project uses a simple state machine to control the locking mechanism.
-
-The three states are:
-
-- **LOCKED:** Waiting for user input.
-- **ENTERING:** Collecting and validating the PIN.
-- **UNLOCKED:** Granting access temporarily.
-
-The state transitions are controlled by keypad inputs and password validation.
-
-### State Diagram
-
-![System State Diagram](Statediagram.drawio.png)
+- System records the unlocking time using `millis()`.
+- Door remains unlocked for 10 seconds.
+- Servo returns to 0 degrees.
+- System enters the locked state again.
 
 ---
 
-## 💻 Software Implementation
+## 💻 SOFTWARE IMPLEMENTATION
 
-The main program is implemented in Arduino C++.
+### Programming Language
 
-### Important Libraries
+The project is implemented using Embedded C++ in the Arduino IDE.
+
+### Libraries Used
 
 ```cpp
 #include <Wire.h>
@@ -234,16 +297,14 @@ The main program is implemented in Arduino C++.
 #include <Servo.h>
 ```
 
-### PIN Configuration
+### Password Configuration
 
 ```cpp
 String secretCode = "090407";
 String enteredPin = "";
 ```
 
-The system uses a predefined six-character PIN for authentication.
-
-### State Definitions
+### State Management
 
 ```cpp
 enum State {
@@ -264,8 +325,6 @@ myServo.write(90);  // Unlocked position
 
 ### Automatic Relocking
 
-The system uses Arduino's `millis()` function to measure the unlocking duration.
-
 ```cpp
 if (millis() - unlockTime >= 10000) {
     myServo.write(0);
@@ -273,20 +332,16 @@ if (millis() - unlockTime >= 10000) {
 }
 ```
 
-This enables automatic relocking after 10 seconds without requiring continuous blocking delays.
-
 ---
 
-## 🚀 Getting Started
-
-Follow these steps to run the project.
+## 🚀 HOW TO RUN THE PROJECT
 
 ### Prerequisites
 
-Install the following software:
-
-1. [Arduino IDE](https://www.arduino.cc/en/software)
-2. [Wokwi Simulator](https://wokwi.com/)
+- Arduino IDE
+- Arduino UNO
+- Required hardware components
+- Wokwi Simulator (for simulation)
 
 ### Step 1: Clone the Repository
 
@@ -296,9 +351,7 @@ git clone https://github.com/ponsankarii09-hue/keypad-smart-lock.git
 
 ### Step 2: Open the Project
 
-Navigate to the downloaded repository.
-
-Open the `sketch.ino` file using Arduino IDE.
+Navigate to the project directory and open `sketch.ino` using Arduino IDE.
 
 ### Step 3: Install Required Libraries
 
@@ -308,158 +361,145 @@ Install the following libraries through Arduino IDE Library Manager:
 - LiquidCrystal I2C
 - Servo
 
-The Wire library is included with the Arduino platform.
+### Step 4: Connect the Components
 
-### Step 4: Configure the Hardware
+Connect all hardware components according to the circuit connection table.
 
-Connect the components according to the circuit connection tables provided above.
-
-Ensure that all components share a common ground.
-
-### Step 5: Upload the Program
+### Step 5: Upload the Code
 
 1. Connect Arduino UNO to your computer.
-2. Select the Arduino UNO board.
-3. Choose the appropriate COM port.
-4. Upload the `sketch.ino` program.
+2. Select Arduino UNO in Board Manager.
+3. Select the appropriate COM port.
+4. Upload the program.
 
 ### Step 6: Test the System
 
-After powering the system:
-
-1. Enter the six-digit PIN using the keypad.
-2. Observe the masked characters on the LCD.
-3. Enter the correct PIN to unlock the system.
-4. Try an incorrect PIN to test the buzzer alert.
-5. Observe the automatic relocking after 10 seconds.
+1. Enter the predefined six-digit PIN.
+2. Observe the LCD display.
+3. Test successful authentication.
+4. Test incorrect password detection.
+5. Observe automatic relocking.
 
 ---
 
-## 🧪 Simulation
+## 🧪 WOKWI SIMULATION
 
-This project also includes a Wokwi simulation.
+The project is also implemented as a virtual circuit using Wokwi.
 
-The simulation allows users to understand the complete circuit arrangement and observe the interaction between the Arduino, keypad, LCD, servo motor and buzzer.
+The simulation allows users to explore the complete hardware configuration and test the system without requiring physical components.
 
-**▶️ Run the Project Simulation:**
+<div align="center">
 
-[Open Keypad Smart Lock Simulation on Wokwi](https://wokwi.com/projects/483177581139939329)
+### ▶️ RUN THE LIVE SIMULATION
 
-The repository includes:
+[![Wokwi Simulation](https://img.shields.io/badge/OPEN-WOKWI%20SIMULATION-orange?style=for-the-badge&logo=arduino)](https://wokwi.com/projects/483177581139939329)
 
-- `diagram.json` – Circuit configuration.
-- `sketch.ino` – Arduino source code.
-- `libraries.txt` – Required simulation libraries.
-- `wokwi-project.txt` – Wokwi project reference.
+**Explore the circuit. Enter the PIN. Experience the smart lock!**
+
+</div>
 
 ---
 
-## 📂 Project Structure
+## 📂 PROJECT STRUCTURE
 
 ```text
 keypad-smart-lock/
 │
-├── keypad smart lock/
+├── assets/
+│   ├── banner.png
+│   ├── circuit.png
+│   ├── system-start.gif
+│   ├── password-entry.gif
+│   ├── access-granted.gif
+│   ├── access-denied.gif
+│   └── auto-lock.gif
 │
 ├── sketch.ino
-│
 ├── diagram.json
-│
 ├── libraries.txt
-│
 ├── wokwi-project.txt
-│
 ├── Statediagram.drawio.png
-│
-├── Screen Recording 2026-12-12 214157.mp4
+├── Screen Recording.mp4
 │
 └── README.md
 ```
 
-### File Description
-
-| File | Description |
-|---|---|
-| `sketch.ino` | Main Arduino program |
-| `diagram.json` | Wokwi circuit configuration |
-| `libraries.txt` | Required simulation libraries |
-| `wokwi-project.txt` | Wokwi project information |
-| `Statediagram.drawio.png` | System state diagram |
-| `Screen Recording...mp4` | Project demonstration recording |
-| `README.md` | Project documentation |
-
 ---
 
-## 🔮 Future Enhancements
+## 🔮 FUTURE ENHANCEMENTS
 
-The project can be extended with additional security and smart automation features.
+The system can be upgraded with advanced security features.
 
-Some possible improvements include:
-
-- 🔑 Password change functionality through the keypad.
-- 🚨 Alarm activation after multiple incorrect PIN attempts.
+- 🔑 User-defined password changing.
+- 🚨 Alarm after multiple incorrect attempts.
 - 📱 Mobile application integration.
-- 🌐 IoT-based remote door monitoring.
+- 🌐 IoT-based remote monitoring.
 - 📲 OTP-based authentication.
-- 🧑‍💻 RFID-based access control.
-- 📊 Access history and entry logging.
-- 🔋 Battery backup for uninterrupted operation.
-- 🔐 Encrypted credential storage.
-
-These improvements can transform the basic keypad locking mechanism into a more advanced smart access control system.
+- 🪪 RFID-based access control.
+- 📊 Entry history and access logging.
+- 🔋 Battery backup support.
+- 🔐 Encrypted password storage.
 
 ---
 
-## 📚 Learning Outcomes
+## 📚 LEARNING OUTCOMES
 
-Through this project, the following concepts can be understood:
+Through this project, the following technical concepts were explored:
 
 - Arduino UNO programming.
-- Embedded C++ programming.
+- Embedded C++ development.
 - Matrix keypad interfacing.
 - I2C communication.
 - LCD interfacing.
 - Servo motor control.
-- Digital output and buzzer interfacing.
-- Conditional statements and state machines.
+- Buzzer interfacing.
+- State machine implementation.
 - Timer-based automation using `millis()`.
-- Hardware simulation using Wokwi.
+- Circuit design and simulation using Wokwi.
 
 ---
 
-## ⚠️ Security Note
+## ⚠️ SECURITY DISCLAIMER
 
 This project is an educational prototype demonstrating basic password-based access control.
 
-The current implementation uses a predefined PIN stored directly in the Arduino source code. It does not include encrypted credential storage, tamper detection, or protection against physical bypass.
+The current implementation uses a predefined PIN stored in the Arduino source code. It does not provide encrypted credential storage, tamper detection, or protection against physical bypass.
 
-For real-world security applications, additional authentication and hardware protection mechanisms are necessary.
-
----
-
-## 👩‍💻 Author
-
-**Ponsankari S**
-
-GitHub: [@ponsankarii09-hue](https://github.com/ponsankarii09-hue)
+Additional security mechanisms are required before using this design in a real-world security application.
 
 ---
 
-## ⭐ Support
+## 👩‍💻 AUTHOR
 
-If you find this project interesting or useful:
+<div align="center">
 
-- Give the repository a ⭐ Star.
-- Fork the repository.
-- Explore the source code.
-- Suggest improvements.
+### PONSANKARI S
 
-Your support and feedback are always appreciated!
+**Embedded Systems | Arduino | IoT | Electronics**
+
+[![GitHub](https://img.shields.io/badge/GitHub-ponsankarii09--hue-181717?style=for-the-badge&logo=github)](https://github.com/ponsankarii09-hue)
+
+</div>
 
 ---
 
-<p align="center">
-  <b>🔐 Smart Access. Simple Technology. Better Security.</b>
-  <br>
-  <i>Built with Arduino UNO and Embedded C++.</i>
-</p>
+## ⭐ SUPPORT THE PROJECT
+
+If you find this project interesting:
+
+- ⭐ Star this repository.
+- 🍴 Fork the project.
+- 💡 Suggest new features.
+- 🤝 Contribute to improvements.
+
+Your support is appreciated!
+
+---
+
+<div align="center">
+
+### 🔐 SMART ACCESS. SIMPLE TECHNOLOGY. BETTER SECURITY.
+
+**Built with ❤️ using Arduino UNO and Embedded C++**
+
+</div>
